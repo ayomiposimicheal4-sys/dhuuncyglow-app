@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "dhuncy",
-    "slug": "snack-4b0f30ee-34b4-4901-a631-e6044e25dcae",
+    "slug": "dhuncyglow",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mrmog.snack4b0f30ee34b44901a631e6044e25dcae",
+      "bundleIdentifier": "com.dhuncyglow.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -31,8 +31,9 @@
     },
     "extra": {
       "eas": {
-        "projectId": "593b6775-b637-46b7-9301-45feb3a0299b"
+        "projectId": "59186ed0-148b-4250-a68e-c561fc9b0158"
       }
-    }
+    },
+    "owner": "mrmog"
   }
 }
