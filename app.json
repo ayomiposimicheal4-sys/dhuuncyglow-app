@@ -17,7 +17,8 @@
       "bundleIdentifier": "com.dhuncyglow.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "buildNumber": "43"
     },
     "android": {
       "adaptiveIcon": {

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order — DhuncyGlow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2ecc71;
+      --dark-green: #1e8449;
+      --light-green: #a9dfbf;
+      --cream: #fef9e7;
+      --dark: #1a1a2e;
+      --gold: #f1c40f;
+      --muted: #7f8c8d;
+      --border: rgba(46, 204, 113, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0d1117;
+      color: #e8f5e9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(46, 204, 113, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(30, 132, 73, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--green);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span { color: #e8f5e9; font-style: italic; }
+
+    .nav-back {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--green); }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px 60px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.1s forwards;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.3s forwards;
+    }
+
+    /* Search card */
+    .search-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.4s forwards;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #e8f5e9;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]::placeholder { color: rgba(255,255,255,0.2); letter-spacing: 0; font-weight: 300; }
+    input[type="text"]:focus {
+      border-color: var(--green);
+      background: rgba(46, 204, 113, 0.05);
+    }
+
+    .track-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--green);
+      border: none;
+      border-radius: 12px;
+      color: #0d1117;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .track-btn:hover {
+      background: #27ae60;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(46, 204, 113, 0.3);
+    }
+
+    .track-btn:active { transform: translateY(0); }
+    .track-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Result card */
+    .result-card {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 24px;
+      display: none;
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .result-card.show { display: block; }
+
+    .order-header {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 28px 32px;
+      border-bottom: none;
+    }
+
+    .order-ref {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #e8f5e9;
+      margin-bottom: 4px;
+    }
+
+    .order-date {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .order-items {
+      font-size: 14px;
+      color: #a0bca0;
+      margin-top: 8px;
+    }
+
+    /* Status tracker */
+    .status-track {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 0 0 20px 20px;
+      padding: 32px;
+    }
+
+    .track-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 36px;
+      width: 2px;
+      height: calc(100% + 4px);
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .step.done:not(:last-child)::after {
+      background: var(--green);
+    }
+
+    .step-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      background: #0d1117;
+      transition: all 0.3s;
+    }
+
+    .step.done .step-icon {
+      border-color: var(--green);
+      background: rgba(46, 204, 113, 0.1);
+    }
+
+    .step.active .step-icon {
+      border-color: var(--gold);
+      background: rgba(241, 196, 15, 0.1);
+      box-shadow: 0 0 16px rgba(241, 196, 15, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    .step-info {
+      padding: 4px 0 28px;
+    }
+
+    .step-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #e8f5e9;
+      margin-bottom: 4px;
+    }
+
+    .step.pending .step-name { color: var(--muted); }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .step-time {
+      font-size: 11px;
+      color: var(--green);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Current status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: 12px;
+    }
+
+    .badge-pending { background: rgba(241,196,15,0.15); color: #f1c40f; border: 1px solid rgba(241,196,15,0.3); }
+    .badge-confirmed { background: rgba(52,152,219,0.15); color: #3498db; border: 1px solid rgba(52,152,219,0.3); }
+    .badge-dispatched { background: rgba(155,89,182,0.15); color: #9b59b6; border: 1px solid rgba(155,89,182,0.3); }
+    .badge-delivered { background: rgba(46,204,113,0.15); color: var(--green); border: 1px solid rgba(46,204,113,0.3); }
+
+    /* Error state */
+    .error-msg {
+      display: none;
+      padding: 16px 20px;
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid rgba(231, 76, 60, 0.3);
+      border-radius: 12px;
+      color: #e74c3c;
+      font-size: 14px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .error-msg.show { display: block; }
+
+    /* Spinner */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(0,0,0,0.2);
+      border-top-color: #0d1117;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    .loading .spinner { display: block; }
+    .loading .btn-text { display: none; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--green); text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(241, 196, 15, 0.3); }
+      50% { box-shadow: 0 0 24px rgba(241, 196, 15, 0.6); }
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 16px 20px; }
+      .search-card, .order-header, .status-track { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dhuncy<span>Glow</span></div>
+  <a href="/" class="nav-back">← Back to Shop</a>
+</nav>
+
+<main>
+  <p class="hero-tag">Order Tracking</p>
+  <h1>Where is your <em>glow</em>?</h1>
+  <p class="subtitle">Enter your order reference number to track your delivery</p>
+
+  <div class="search-card">
+    <div class="input-group">
+      <label>Order Reference Number</label>
+      <div class="input-wrap">
+        <input type="text" id="orderRef" placeholder="e.g. DG-477387" autocomplete="off" />
+      </div>
+    </div>
+    <button class="track-btn" onclick="trackOrder()" id="trackBtn">
+      <span class="spinner"></span>
+      <span class="btn-text">🔍 Track My Order</span>
+    </button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="result-card" id="resultCard">
+    <div class="order-header">
+      <div class="order-ref" id="resRef">—</div>
+      <div class="order-date" id="resDate">—</div>
+      <div class="order-items" id="resItems">—</div>
+      <div id="resBadge"></div>
+    </div>
+    <div class="status-track">
+      <p class="track-label">Delivery Progress</p>
+      <div class="steps" id="stepsContainer"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Need help? <a href="mailto:dhuncyglowng@gmail.com">dhuncyglowng@gmail.com</a> &nbsp;|&nbsp; 
+  <a href="https://instagram.com/dhuncyglow_ng">@dhuncyglow_ng</a>
+</footer>
+
+<script>
+  const SUPABASE_URL = 'https://jhnrlomzmoikiclsfalq.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpobnJsb216bW9pa2ljbHNmYWxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3ODc2MjAsImV4cCI6MjA5MDM2MzYyMH0.TLxkzR4fVgfZmmSq2D8s8xwWnEpNGR-xUrK7Bpprxhg';
+
+  // You'll need to replace SUPABASE_ANON_KEY with your real anon key from Supabase dashboard
+
+  const STEPS = [
+    { key: 'pending',    icon: '🛍️', name: 'Order Placed',      desc: 'Your order has been received' },
+    { key: 'confirmed',  icon: '✅', name: 'Payment Confirmed',  desc: 'Payment verified — we\'re preparing your order' },
+    { key: 'dispatched', icon: '🚚', name: 'Out for Delivery',   desc: 'Your package is on its way' },
+    { key: 'delivered',  icon: '🎉', name: 'Delivered',          desc: 'Your glow has arrived!' },
+  ];
+
+  const STATUS_ORDER = ['pending', 'confirmed', 'dispatched', 'delivered'];
+
+  function getStatusIndex(status) {
+    return STATUS_ORDER.indexOf(status);
+  }
+
+  function getBadgeHTML(status) {
+    const map = {
+      pending:    ['badge-pending',    '⏳ Awaiting Confirmation'],
+      confirmed:  ['badge-confirmed',  '✅ Confirmed'],
+      dispatched: ['badge-dispatched', '🚚 Out for Delivery'],
+      delivered:  ['badge-delivered',  '🎉 Delivered'],
+    };
+    const [cls, label] = map[status] || map['pending'];
+    return `<span class="status-badge ${cls}">${label}</span>`;
+  }
+
+  function renderSteps(currentStatus, order) {
+    const currentIdx = getStatusIndex(currentStatus);
+    return STEPS.map((step, i) => {
+      let cls = 'pending';
+      if (i < currentIdx) cls = 'done';
+      if (i === currentIdx) cls = 'active';
+
+      let timeHTML = '';
+      if (i === 0 && order.created_at) {
+        timeHTML = `<div class="step-time">${new Date(order.created_at).toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })}</div>`;
+      }
+      if (step.key === 'dispatched' && order.dispatched_at) {
+        timeHTML = `<div class="step-time">${new Date(order.dispatched_at).toLocaleDateString('en-NG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}</div>`;
+      }
+      if (step.key === 'delivered' && order.delivered_at) {
+        timeHTML = `<div class="step-time">${new Date(order.delivered_at).toLocaleDateString('en-NG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}</div>`;
+      }
+
+      return `
+        <div class="step ${cls}">
+          <div class="step-icon">${step.icon}</div>
+          <div class="step-info">
+            <div class="step-name">${step.name}</div>
+            <div class="step-desc">${step.desc}</div>
+            ${timeHTML}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function trackOrder() {
+    const ref = document.getElementById('orderRef').value.trim().toUpperCase();
+    const btn = document.getElementById('trackBtn');
+    const errorEl = document.getElementById('errorMsg');
+    const resultCard = document.getElementById('resultCard');
+
+    if (!ref) {
+      showError('Please enter your order reference number');
+      return;
+    }
+
+    // Loading state
+    btn.disabled = true;
+    btn.classList.add('loading');
+    errorEl.classList.remove('show');
+    resultCard.classList.remove('show');
+
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/dhuncy_orders?ref=eq.${ref}&select=*`,
+        {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          }
+        }
+      );
+
+      const data = await res.json();
+
+      if (!data || data.length === 0) {
+        showError('Order not found. Please check your reference number and try again.');
+        return;
+      }
+
+      const order = data[0];
+      const status = order.delivery_status || order.status || 'pending';
+
+      // Populate result
+      document.getElementById('resRef').textContent = order.ref || ref;
+      document.getElementById('resDate').textContent = order.created_at 
+        ? new Date(order.created_at).toLocaleDateString('en-NG', { weekday:'long', day:'numeric', month:'long', year:'numeric' })
+        : '—';
+      document.getElementById('resItems').textContent = order.items 
+        ? (Array.isArray(order.items) ? order.items.map(i => `${i.name} x${i.qty || 1}`).join(', ') : order.items)
+        : '';
+      document.getElementById('resBadge').innerHTML = getBadgeHTML(status);
+      document.getElementById('stepsContainer').innerHTML = renderSteps(status, order);
+
+      resultCard.classList.add('show');
+
+    } catch (err) {
+      showError('Something went wrong. Please try again.');
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+    }
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+
+  // Allow Enter key
+  document.getElementById('orderRef').addEventListener('keydown', e => {
+    if (e.key === 'Enter') trackOrder();
+  });
+
+  // Auto-fill from URL param: dhuncyglow.com/track?ref=DG-477387
+  const urlRef = new URLSearchParams(window.location.search).get('ref');
+  if (urlRef) {
+    document.getElementById('orderRef').value = urlRef;
+    trackOrder();
+  }
+</script>
+
+</body>
+</html>
